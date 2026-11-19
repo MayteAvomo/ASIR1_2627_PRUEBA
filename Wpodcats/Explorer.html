@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K&M</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #4a001f;
+    }
+
+    .banner {
+      background-color: #4a001f;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: #f3e3ea;
+      color: #4a001f;
+    }
+
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.25rem rgba(74, 0, 31, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="banner text-white text-center py-3 mb-3 shadow-sm">
+    <div class="container">
+      <span class="badge bg-warning text-dark mb-2">TRABAJO DE INGLES Y DE LENGUAJE DE MARCAS</span>
+      <h1 class="display-6 fw-bold">Do you know who sells your data on the internet?</h1>
+      <p class="lead mb-0">Discover the hidden business of Data Brokers and listen to our podcast.</p>
+    </div>
+  </header>
+
+<main class="container bg-white py-3 rounded-2 shadow-sm mb-5">
+
+  <section id="ejemplos" class="pb-3">
+    <h3 class="text-center fw-bold mb-1" style="color: #4a001f;">REAL EXAMPLES</h3>
+    <p class="text-center text-muted mb-4">Real cases about the use and sale of personal data.</p>
+
+    <div class="accordion" id="accordionEjemplos">
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ejemplo1" aria-expanded="true" aria-controls="ejemplo1">
+            Example 1: Datamasters
+          </button>
+        </h2>
+        <div id="ejemplo1" class="accordion-collapse collapse show" data-bs-parent="#accordionEjemplos">
+          <div class="accordion-body">
+            <p><strong>What happened:</strong>  Datamasters is a company dedicated to buying and selling personal data. She was sanctioned for marketing many people's personal information. </p>
+            <p><strong>What data was used:</strong> Names, addresses, phones and emails of people related to different diseases. </p>
+            <p class="mb-0"><strong>What we can learn:</strong>  Our personal data can be sold and used without us being aware of it, putting our privacy at risk. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ejemplo2" aria-expanded="false" aria-controls="ejemplo2">
+            Example 2: Kochava
+          </button>
+        </h2>
+        <div id="ejemplo2" class="accordion-collapse collapse" data-bs-parent="#accordionEjemplos">
+          <div class="accordion-body">
+            <p><strong>What happened:</strong> Kochava is a company that collected and sold location data from millions of mobile phones. In 2022, the U.S. Federal Trade Commission (FTC) denounced it because that data could be used to track people's movements, even when they visited sensitive places.</p>
+            <p><strong>What data was used:</strong>  GPS coordinates, dates, times and identifiers of mobile devices, which could be related to the identity of the people.</p>
+            <p class="mb-0"><strong>What we can learn:</strong>  Sharing our location can reveal private information about our movements and habits. It is important to control the location permissions of the applications.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ejemplo3" aria-expanded="false" aria-controls="ejemplo3">
+            Example 3: Acxiom
+          </button>
+        </h2>
+        <div id="ejemplo3" class="accordion-collapse collapse" data-bs-parent="#accordionEjemplos">
+          <div class="accordion-body">
+            <p><strong>What happened:</strong>In 2014, the FTC published a report on nine personal data collection and sales companies, including Acxiom. The report explained that these companies gathered large amounts of consumer information and shared it with other companies, often without people knowing.</p>
+            <p><strong>What data was used:</strong>  Information about purchases, social media activity, income, age, religion, interests, and other aspects of people's lives.</p>
+            <p class="mb-0"><strong>What we can learn:</strong>Companies can create very comprehensive profiles about us by combining information from different sources. Therefore, it is important to have transparency and control over our personal data.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+  <div class="text-center mt-5">
+    <a href="Anuncio.html" class="btn btn-warning mt-3">Back to home </a>
+  </div>
+
+  <footer class="text-center text-white pb-4">
+    <small>K&amp;M · Trabajo de Inglés y Lenguaje de Marcas</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
