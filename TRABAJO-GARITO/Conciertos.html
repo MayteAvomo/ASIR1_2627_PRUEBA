@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Conciertos | El Refugio del Grinch</title>
+
+  <link href="bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(8, 5, 15, 0.88), rgba(10, 0, 20, 0.94)), url("Imagenes/P.jpg") center/cover fixed;
+      font-family: 'Segoe UI', sans-serif;
+      color: #D8B4FE;
+      overflow-x: hidden;
+    }
+
+    /* Efecto de nieve */
+    .nieve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(6px 6px at 50px 80px, #ffffff, transparent),
+        radial-gradient(8px 8px at 160px 180px, #D8B4FE, transparent),
+        radial-gradient(5px 5px at 280px 60px, #B026FF, transparent),
+        radial-gradient(7px 7px at 90px 260px, #ffffff, transparent);
+      background-size: 350px 350px;
+      animation: nevar 8s linear infinite;
+      opacity: 0.75;
+      z-index: 1;
+    }
+
+    @keyframes nevar {
+      to {
+        background-position: 100px 350px;
+      }
+    }
+
+    .contenedor-central {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+    .etiqueta-navidad {
+      background: #8A2BE2;
+      color: white;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: inline-block;
+      box-shadow: 0 0 15px rgba(176, 38, 255, 0.6);
+    }
+
+    .titulo-principal {
+      color: #D8B4FE;
+      letter-spacing: 2px;
+      margin: 12px 0 8px;
+      text-shadow: 0 0 10px #8A2BE2, 0 0 25px #B026FF;
+    }
+
+    .subtitulo-dorado {
+      color: #D8B4FE;
+      margin-bottom: 2rem;
+    }
+
+    .texto-dorado {
+      color: #B026FF;
+    }
+
+    .texto-crema {
+      color: #E9D5FF;
+    }
+
+    .panel-navidad {
+      background: rgba(15, 7, 27, 0.94);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      border-top: 4px solid #8A2BE2;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 0 12px rgba(138, 43, 226, 0.15);
+      margin-bottom: 1.8rem;
+    }
+
+    /* Cuadrícula de Conciertos */
+    .grid-conciertos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      text-align: center;
+    }
+
+    .tarjeta-concierto {
+      background: rgba(25, 10, 45, 0.92);
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      border-radius: 10px;
+      padding: 1.3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    .tarjeta-concierto:hover {
+      transform: translateY(-6px);
+      border-color: #B026FF;
+      box-shadow: 0 0 20px rgba(176, 38, 255, 0.5);
+    }
+
+    .fecha-badge {
+      background: #8A2BE2;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      box-shadow: 0 0 10px rgba(176, 38, 255, 0.4);
+    }
+
+    .badge-internacional {
+      background: rgba(176, 38, 255, 0.25);
+      border: 1px solid #B026FF;
+      color: #E9D5FF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .artista-nombre {
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 8px rgba(176, 38, 255, 0.6);
+    }
+
+    .artista-estilo {
+      font-size: 0.82rem;
+      color: #C4B5FD;
+      margin-bottom: 0.9rem;
+    }
+
+    .concierto-info {
+      background: rgba(138, 43, 226, 0.25);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      color: #E9D5FF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px;
+      border-radius: 6px;
+    }
+
+    .btn-dorado, .btn-volver {
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .btn-dorado {
+      background: #8A2BE2;
+      color: white;
+      padding: 12px 28px;
+      margin-top: 0.5rem;
+      border: 1px solid #B026FF;
+      box-shadow: 0 0 10px rgba(138, 43, 226, 0.35);
+    }
+
+    .btn-dorado:hover {
+      background: #B026FF;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #B026FF;
+    }
+
+    .btn-volver {
+      border: 1px solid #8A2BE2;
+      color: #D8B4FE;
+      background: rgba(20, 5, 35, 0.9);
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-volver:hover {
+      background: #8A2BE2;
+      color: white;
+      box-shadow: 0 0 15px #8A2BE2;
+      transform: scale(1.05);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 1rem;
+      background: rgba(8, 5, 15, 0.95);
+      border-top: 1px solid rgba(176, 38, 255, 0.4);
+      margin-top: auto;
+      box-shadow: 0 -3px 15px rgba(138, 43, 226, 0.15);
+    }
+
+    @media (max-width: 600px) {
+      .contenedor-central {
+        padding: 1.5rem 0.8rem;
+      }
+
+      .titulo-principal {
+        font-size: 2rem;
+      }
+
+      .panel-navidad {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Capa de nieve -->
+  <div class="nieve"></div>
+
+  <main class="contenedor-central">
+
+    <a href="Garito.html" class="btn-volver">← Volver al Inicio</a>
+
+    <span class="etiqueta-navidad">🎸 CICLO INVIERNO • 10 DE DICIEMBRE AL 6 DE ENERO 🎸</span>
+
+    <h1 class="display-5 fw-bold text-uppercase titulo-principal">
+      Conciertos en Vivo
+    </h1>
+
+    <p class="subtitulo-dorado">
+      Sesiones exclusivas en sala íntima con los artistas nacionales e internacionales del momento.
+    </p>
+
+    <!-- BLOQUE 1: DICIEMBRE -->
+    <div class="panel-navidad">
+      <h4 class="fw-bold text-uppercase texto-dorado mb-1">
+        🔥 Cartel de Diciembre
+      </h4>
+      <p class="small texto-crema mb-4">
+        Apertura de puertas a las 21:00h • Entrada incluye consumición mínima.
+      </p>
+
+      <div class="grid-conciertos">
+
+        <div class="tarjeta-concierto">
+          <div>
+            <span class="fecha-badge">10 DICIEMBRE • 22:00H</span><br>
+            <span class="badge-internacional">🇪🇸 ESPAÑA • INDIE POP</span>
+            <div class="artista-nombre">Walls</div>
+            <p class="artista-estilo">
+              Directo eléctrico con banda completa repasando sus grandes éxitos de pop-rock urbano.
+            </p>
+          </div>
+          <div class="concierto-info">
+            🎟️ Entrada: 18€ (con copa) • Aforo limitado
+          </div>
+        </div>
+
+        <div class="tarjeta-concierto">
+          <div>
+            <span class="fecha-badge">14 DICIEMBRE • 22:30H</span><br>
+            <span class="badge-internacional">🇦🇷 INTERNACIONAL • TRAP / URBANO</span>
+            <div class="artista-nombre">Tiago PZK</div>
+            <p class="artista-estilo">
+              Showcase exclusivo en formato íntimo con sus hits internacionales y sesión DJ posterior.
+            </p>
+          </div>
+          <div class="concierto-info">
+            🎟️ Entrada: 22€ (con copa) • Últimas entradas
+          </div>
+        </div>
+
+        <div class="tarjeta-concierto">
+          <div>
+            <span class="fecha-badge">19 DICIEMBRE • 22:00H</span><br>
+            <span class="badge-internacional">🇪🇸 ESPAÑA • POP ROCK</span>
+            <div class="artista-nombre">Paula Koops</div>
+            <p class="artista-estilo">
+              Noche de pop dosmilero, guitarras y fiesta antes de arrancar la semana navideña.
+            </p>
+          </div>
+          <div class="concierto-info">
+            🎟️ Entrada: 15€ (con copa) • Entrada libre hasta las 21:30h
+          </div>
+        </div>
+
+        <div class="tarjeta-concierto">
+          <div>
+            <span class="fecha-badge">20 DICIEMBRE • 22:30H</span><br>
+            <span class="badge-internacional">🇪🇸 ESPAÑA • ROCK / PUNK</span>
+            <div class="artista-nombre">La La Love You</div>
+            <p class="artista-estilo">
+              Inauguración oficial de <em>The Grinchmas Week</em> con villancicos versión punk-rock.
+            </p>
+          </div>
+          <div class="concierto-info">
+            🎟️ Entrada: 20€ (con copa) • Especial Grinchmas
+          </div>
+        </div>
+
+        <div class="tarjeta-concierto">
+          <div>
+            <span class="fecha-badge">26 DICIEMBRE • 23:00H</span><br>
+            <span class="badge-internacional">🇬🇧 INTERNACIONAL • ELECTRÓNICA / POP</span>
+            <div class="artista-nombre">PinkPantheress (DJ Set)</div>
+            <p class="artista-estilo">
+              Sesión especial UK garage, drum & bass y pop alternativo desde Londres.
+            </p>
+          </div>
+          <div class="concierto-info">
+            🎟️ Entrada: 22€ (con copa) • Especial Grinchmas
+          </div>
+        </div>
+
+        <div class="tarjeta-concierto">
+          <div>
+            <span class="fecha-badge">29 DICIEMBRE • 22:30H</span><br>
+            <span class="badge-internacional">🇪🇸 ESPAÑA • URBANO / POP</span>
+            <div class="artista-nombre">Hens</div>
+            <p class="artista-estilo">
+              Despedida del año por todo lo alto con todos sus himnos generacionales en directo.
+            </p>
+          </div>
+          <div class="concierto-info">
+            🎟️ Entrada: 18€ (con copa) • Aforo reducido
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BLOQUE 2: AÑO NUEVO Y REYES (ENERO) -->
+    <div class="panel-navidad">

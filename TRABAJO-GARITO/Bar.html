@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zona Bar | El Refugio del Grinch</title>
+
+  <link href="bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-image: linear-gradient(rgba(8, 5, 15, 0.85), rgba(10, 0, 20, 0.93)), url("Imagenes/P1.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #D8B4FE;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor central */
+    .contenedor-central {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Etiqueta superior */
+    .etiqueta-dorada {
+      background-color: #8A2BE2;
+      color: white;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      display: inline-block;
+      box-shadow: 0 0 15px rgba(176, 38, 255, 0.5);
+    }
+
+    /* Título principal */
+    .titulo-principal {
+      color: #D8B4FE;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #8A2BE2, 0 0 25px #B026FF;
+      margin: 10px 0;
+    }
+
+    .subtitulo-dorado {
+      color: #D8B4FE;
+      max-width: 550px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .texto-dorado {
+      color: #B026FF;
+    }
+
+    .texto-crema {
+      color: #E9D5FF;
+    }
+
+    /* Fila de tarjetas */
+    .fila-tarifas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Paneles del bar */
+    .panel-bar {
+      background-color: rgba(15, 7, 27, 0.94);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      border-top: 4px solid #8A2BE2;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .panel-bar:hover {
+      transform: translateY(-6px);
+      border-color: #B026FF;
+      box-shadow: 0 0 22px rgba(176, 38, 255, 0.45);
+    }
+
+    .tarjeta-info {
+      flex: 1 1 240px;
+      max-width: 265px;
+    }
+
+    /* Datos destacados */
+    .dato-destacado {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #D8B4FE;
+      margin: 0.5rem 0;
+      text-shadow: 0 0 10px #8A2BE2, 0 0 20px rgba(176, 38, 255, 0.5);
+    }
+
+    /* Botón volver */
+    .btn-volver {
+      border: 1px solid #8A2BE2;
+      color: #D8B4FE;
+      background: rgba(15, 7, 27, 0.9);
+      text-decoration: none;
+      padding: 6px 18px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .btn-volver:hover {
+      background: #8A2BE2;
+      color: white;
+      box-shadow: 0 0 15px #8A2BE2;
+      transform: scale(1.05);
+    }
+
+    /* Pie de página */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 1rem;
+      background: rgba(8, 5, 15, 0.95);
+      border-top: 1px solid rgba(176, 38, 255, 0.4);
+      margin-top: auto;
+      box-shadow: 0 -3px 15px rgba(138, 43, 226, 0.15);
+    }
+
+    /* Adaptación a móviles */
+    @media (max-width: 600px) {
+      .tarjeta-info {
+        max-width: 100%;
+      }
+
+      .contenedor-central {
+        padding: 1.5rem 0.8rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <main class="contenedor-central">
+
+    <!-- BOTÓN VOLVER Y TÍTULO -->
+    <a href="Garito.html" class="btn-volver">← Volver al Inicio</a>
+
+    <span class="etiqueta-dorada">ENTRADA LIBRE • SIN RESERVA</span>
+
+    <h1 class="display-5 fw-bold text-uppercase titulo-principal">
+      Zona Bar
+    </h1>
+
+    <p class="subtitulo-dorado">
+      Cañas frías, raciones caseras, futbolín y el mejor ambiente de garito desde las 18:00h.
+    </p>
+
+    <!-- 1. CARTA RÁPIDA Y OCIO -->
+    <div class="fila-tarifas">
+
+      <div class="panel-bar tarjeta-info">
+        <h5 class="fw-bold texto-dorado text-uppercase mb-0">
+          Cañas y Tercios
+        </h5>
+
+        <div class="dato-destacado">Desde 2,50€</div>
+
+        <p class="small texto-crema mb-0">
+          Cerveza de barril bien tirada, vinos y vermú con tapa gratis.
+        </p>
+      </div>
+
+      <div class="panel-bar tarjeta-info">
+        <h5 class="fw-bold texto-dorado text-uppercase mb-0">
+          Raciones y Picoteo
+        </h5>
+
+        <div class="dato-destacado">8€ - 12€</div>
+
+        <p class="small texto-crema mb-0">
+          Bravas del Grinch, tequeños, nachos completos y hamburguesas.
+        </p>
+      </div>
+
+      <div class="panel-bar tarjeta-info">
+        <h5 class="fw-bold texto-dorado text-uppercase mb-0">
+          Zona Juegos
+        </h5>
+
+        <div class="dato-destacado">1€ / Partida</div>
+
+        <p class="small texto-crema mb-0">
+          Futbolín profesional, diana electrónica y música rock/indie.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 2. HORARIO Y PROMOCIONES -->
+    <div class="panel-bar w-100" style="max-width: 650px;">
+
+      <h5 class="fw-bold text-uppercase texto-dorado mb-2">
+        Happy Hour y Acceso
+      </h5>
+
+      <p class="small texto-crema mb-1">
+        <strong>Todos los días de 18:00h a 21:00h:</strong>
+        2x1 en tercios y copas nacionales.
+      </p>
+
+      <p class="small texto-dorado mb-0">
+        <em>Acceso gratuito toda la noche • No requiere reserva previa</em>
+      </p>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p class="mb-0 small texto-dorado">
+      El Refugio del Grinch • Calle Mayor, 15 (Madrid) • Proyecto 1º ASIR
+    </p>
+  </footer>
+
+  <script src="bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+

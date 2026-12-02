@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Refugio del Grinch | Discoteca, Bar y Conciertos</title>
+
+  <link href="bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(rgba(8, 5, 15, 0.88), rgba(10, 0, 20, 0.94)), url("Imagenes/P.jpg") center/cover fixed;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #D8B4FE;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Efecto de nieve */
+    .nieve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(6px 6px at 50px 80px, #ffffff, transparent),
+        radial-gradient(8px 8px at 160px 180px, #D8B4FE, transparent),
+        radial-gradient(5px 5px at 280px 60px, #B026FF, transparent),
+        radial-gradient(7px 7px at 90px 260px, #ffffff, transparent);
+      background-size: 350px 350px;
+      animation: nevar 8s linear infinite;
+      opacity: 2.75;
+      z-index: 1;
+    }
+
+    @keyframes nevar {
+      to {
+        background-position: 100px 350px;
+      }
+    }
+
+    /* Banner Navidad Neón */
+    .banner-navidad {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 95%;
+      max-width: 850px;
+      margin: 1.5rem auto 0 auto;
+      padding: 1rem 1.2rem;
+      background: rgba(25, 10, 45, 0.92);
+      border: 1px solid #B026FF;
+      border-left: 5px solid #8A2BE2;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      color: #E9D5FF;
+      box-shadow: 0 0 18px rgba(176, 38, 255, 0.35);
+      transition: 0.3s;
+    }
+
+    .banner-navidad:hover {
+      transform: translateY(-3px);
+      background: rgba(40, 15, 70, 0.95);
+      box-shadow: 0 0 25px rgba(176, 38, 255, 0.65);
+      color: #ffffff;
+    }
+
+    .cabecera-hero {
+      position: relative;
+      z-index: 2;
+      padding-top: 2rem;
+      padding-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .etiqueta-morada {
+      background: #8A2BE2;
+      color: #ffffff;
+      letter-spacing: 2px;
+      font-weight: 800;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(176, 38, 255, 0.6);
+    }
+
+    .titulo-principal {
+      color: #D8B4FE;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #8A2BE2, 0 0 25px #B026FF;
+      text-align: center;
+    }
+
+    .subtitulo-morado {
+      color: #E9D5FF;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+
+    /* Fila horizontal */
+    .fila-horizontal {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    /* Cards Neón */
+    .tarjeta-apartado {
+      width: 255px;
+      flex-shrink: 0;
+      background: rgba(15, 7, 27, 0.94);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      border-top: 4px solid #8A2BE2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tarjeta-apartado:hover {
+      transform: translateY(-6px);
+      border-color: #B026FF;
+      box-shadow: 0 0 22px rgba(176, 38, 255, 0.5);
+    }
+
+    .foto-tarjeta {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      border-bottom: 4px solid #8A2BE2;
+    }
+
+    .texto-neon {
+      color: #B026FF;
+      text-shadow: 0 0 8px rgba(176, 38, 255, 0.3);
+    }
+
+    .texto-crema {
+      color: #E9D5FF;
+    }
+
+    .btn-neon {
+      background: #8A2BE2;
+      color: #ffffff;
+      border: 1px solid #B026FF;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(138, 43, 226, 0.35);
+      transition: 0.3s ease;
+    }
+
+    .btn-neon:hover {
+      background: #B026FF;
+      color: #ffffff;
+      transform: scale(1.03);
+      box-shadow: 0 0 18px #B026FF;
+    }
+
+    /* Cuadro de Nuestros Espacios centrado */
+    .galeria-espacios {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(15, 7, 27, 0.94);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      border-top: 4px solid #8A2BE2;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+      text-align: center;
+    }
+
+    .marco-espacio {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      background-color: rgba(25, 10, 45, 0.9);
+      transition: 0.3s;
+    }
+
+    .marco-espacio:hover {
+      border-color: #B026FF;
+      box-shadow: 0 0 15px rgba(176, 38, 255, 0.45);
+    }
+
+    .foto-espacio {
+      height: 400px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .marco-espacio:hover .foto-espacio {
+      transform: scale(1.06);
+    }
+
+    /* Banner inferior centrado */
+    .banner-inferior {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 850px;
+      margin: 2rem auto 0 auto;
+      background: rgba(15, 7, 27, 0.94);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(138, 43, 226, 0.15);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 1rem;
+      background: rgba(8, 5, 15, 0.95);
+      border-top: 1px solid rgba(176, 38, 255, 0.4);
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Capa de nieve -->
+  <div class="nieve"></div>
+
+  <!-- BANNER NAVIDAD -->
+  <a href="eSPECIALn.HTML" class="banner-navidad">
+    <strong class="texto-neon" style="letter-spacing: 1px;">🎄 ESPECIAL NAVIDAD (20 - 27 DIC):</strong> 
+    7 días de conciertos, descuentos y <strong>BARRA LIBRE</strong> en minijuegos. 
+    <span style="color: #D8B4FE; text-decoration: underline; font-weight: bold; margin-left: 5px;">Entrar</span>
+  </a>
+
+  <!-- CABECERA -->
+  <header class="cabecera-hero text-center">
+    <div class="container" align="center">
+      <span class="badge etiqueta-morada px-3 py-2 mb-2">MADRID CENTRO • 2026</span>
+      <h1 class="display-5 fw-bold text-uppercase titulo-principal">El Refugio del Grinch</h1>
+      <p class="lead subtitulo-morado mx-auto mb-0" style="max-width: 600px;">
+        Tres ambientes en un mismo local: pista de discoteca, zona bar y música en directo.
+      </p>
+    </div>
+  </header>
+
+  <main class="container my-auto py-3 d-flex flex-column align-items-center">
+    
+    <!-- 3 CARDS PRINCIPALES EN HORIZONTAL -->
+    <div class="fila-horizontal">
+
+      <!-- Card 1: Zona Discoteca -->
+      <div class="card tarjeta-apartado">
+        <img src="Imagenes/P.RESERVAS.jpg" class="foto-tarjeta" alt="Zona Discoteca">
+        <div class="card-body text-center d-flex flex-column p-3">
+          <h6 class="card-title fw-bold texto-neon mb-1">ZONA DISCOTECA</h6>
+          <p class="card-text texto-crema small mb-3">Pista de baile, reservados VIP y carta de copas.</p>
+          <a href="Discoteca.html" class="btn btn-neon btn-sm fw-bold w-100 mt-auto">EXPLORA</a>
+        </div>
+      </div>
+
+      <!-- Card 2: Zona Bar -->
+      <div class="card tarjeta-apartado">
+        <img src="Imagenes/P1.jpg" class="foto-tarjeta" alt="Zona Bar">
+        <div class="card-body text-center d-flex flex-column p-3">
+          <h6 class="card-title fw-bold texto-neon mb-1">ZONA BAR</h6>
+          <p class="card-text texto-crema small mb-3">Barra, raciones, futbolín y ambiente de garito.</p>
+          <a href="Bar.html" class="btn btn-neon btn-sm fw-bold w-100 mt-auto">DESCUBRE</a>
+        </div>
+      </div>
+
+      <!-- Card 3: Zona de Conciertos -->
+      <div class="card tarjeta-apartado">
+        <img src="Imagenes/SALA CONCIERTOS.jpeg" class="foto-tarjeta" alt="Zona Conciertos">
+        <div class="card-body text-center d-flex flex-column p-3">
+          <h6 class="card-title fw-bold texto-neon mb-1">ZONA CONCIERTOS</h6>
+          <p class="card-text texto-crema small mb-3">Escenario en vivo, bandas locales y acústicos.</p>
+          <a href="Conciertos.html" class="btn btn-neon btn-sm fw-bold w-100 mt-auto">VER AGENDA</a>
+        </div>
+      </div>
+
+      <div class="card tarjeta-apartado">
+        <img src="Imagenes/DARDOS.jfif" class="foto-tarjeta" alt="Zona juegos">
+        <div class="card-body text-center d-flex flex-column p-3">
+          <h6 class="card-title fw-bold texto-neon mb-1">ZONA JUEGOS Y RETOS</h6>
+          <p class="card-text texto-crema small mb-3">Consigue copas gratis participando y ganando.</p>
+          <a href="Discoteca.html" class="btn btn-neon btn-sm fw-bold w-100 mt-auto">EXPLORA</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GALERÍA INFERIOR DE FOTOS DE LOS ESPACIOS DEL LOCAL -->
+    <section class="galeria-espacios p-4">
+      <div class="text-center mb-3">
+        <h5 class="fw-bold text-uppercase texto-neon mb-1" style="letter-spacing: 1px;">Nuestros Espacios</h5>
+        <p class="small texto-crema mb-0">Un vistazo a las diferentes salas que encontrarás dentro del local</p>
+      </div>
+
+      <div class="row g-3 text-center justify-content-center">
+        <div class="col-6 col-md-4">
+          <div class="marco-espacio">
+            <img src="Imagenes/SALA CONCIERTOS.jpeg" class="foto-espacio" alt="Pista Central">
+            <p class="small fw-bold texto-neon py-2 mb-0">Pista Central</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="marco-espacio">
+            <img src="Imagenes/P.RESERVAS.jpg" class="foto-espacio" alt="Reservados VIP">
+            <p class="small fw-bold texto-neon py-2 mb-0">Reservados VIP</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="marco-espacio">
+            <img src="Imagenes/azotea.jfif" class="foto-espacio" alt="La Barra">
+            <p class="small fw-bold texto-neon py-2 mb-0">Azotea para tomar el aire</p>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER INFERIOR CENTRADO -->
+    <div class="banner-inferior p-3 text-center small texto-crema">
+      <strong class="texto-neon">HORARIO Y ACCESO:</strong> Abierto todos los días desde las 18:00h hasta las 06:00h • Entrada libre en Zona Bar.
+    </div>
+
+  </main>
+
+  <footer>
+    <p class="mb-0 small texto-neon">
